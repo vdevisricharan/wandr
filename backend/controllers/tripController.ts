@@ -201,10 +201,10 @@ export const regenerateDay = async (req: Request, res: Response): Promise<void> 
     }
 
     const prompt = `
-      You are modifying an existing travel itinerary for a trip to \${trip.destination}.
-      Regenerate Day \${dayNumber} based on these instructions: \${instructions || "Make it different"}.
+      You are modifying an existing travel itinerary for a trip to ${trip.destination}.
+      Regenerate Day ${dayNumber} based on these instructions: ${instructions || "Make it different"}.
       
-      The budget tier is \${trip.budgetTier}.
+      The budget tier is ${trip.budgetTier}.
       
       For "timeOfDay", you MUST strictly choose one of: "Morning", "Afternoon", "Evening".
 
