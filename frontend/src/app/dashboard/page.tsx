@@ -43,6 +43,11 @@ export default function Dashboard() {
     setSelectedTrip(newTrip);
   };
 
+  const handleTripUpdate = (updatedTrip: Trip) => {
+    setSelectedTrip(updatedTrip);
+    setTrips(trips.map(t => t._id === updatedTrip._id ? updatedTrip : t));
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-zinc-900 text-gray-900 dark:text-white pb-12">
       <nav className="bg-white dark:bg-zinc-800 shadow-sm border-b border-gray-200 dark:border-zinc-700">
@@ -90,7 +95,7 @@ export default function Dashboard() {
             >
               &larr; Back to Dashboard
             </button>
-            <ItineraryBoard trip={selectedTrip} onTripUpdate={setSelectedTrip} />
+            <ItineraryBoard trip={selectedTrip} onTripUpdate={handleTripUpdate} />
           </div>
         ) : (
           <div className="space-y-6">

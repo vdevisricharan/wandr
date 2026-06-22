@@ -160,8 +160,15 @@ export const updateTrip = async (req: Request, res: Response): Promise<void> => 
 
     if (trip && trip.userId.toString() === req.user?.id) {
       // Update allowed fields
-      trip.itinerary = req.body.itinerary || trip.itinerary;
-      trip.packingList = req.body.packingList || trip.packingList;
+      if (req.body.itinerary) {
+        trip.itinerary = req.body.itinerary;
+        trip.markModified('itinerary');
+      }
+      
+      if (req.body.packingList) {
+        trip.packingList = req.body.packingList;
+        trip.markModified('packingList');
+      }
 
       const updatedTrip = await trip.save();
       res.json(updatedTrip);
@@ -201,7 +208,7 @@ export const regenerateDay = async (req: Request, res: Response): Promise<void> 
     }
 
     const prompt = `
-      You are modifying an existing travel itinerary for a trip to ${trip.destination}.
+      You are modifying an existing travel itinerary ${trip.itinerary} for a trip to ${trip.destination}.
       Regenerate Day ${dayNumber} based on these instructions: ${instructions || "Make it different"}.
       
       The budget tier is ${trip.budgetTier}.
@@ -239,6 +246,7 @@ export const regenerateDay = async (req: Request, res: Response): Promise<void> 
     const dayIndex = trip.itinerary.findIndex((day) => day.dayNumber === dayNumber);
     if (dayIndex !== -1) {
       trip.itinerary[dayIndex].activities = newActivities;
+      trip.markModified('itinerary');
       const updatedTrip = await trip.save();
       res.json(updatedTrip);
     } else {
